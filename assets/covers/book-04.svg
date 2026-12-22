@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420">
+  <defs>
+    <linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8ecae6"/>
+      <stop offset="60%" stop-color="#d8f0fa"/>
+      <stop offset="100%" stop-color="#fefae0"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="420" fill="url(#sky4)"/>
+  <!-- Soft clouds -->
+  <g fill="#ffffff" opacity="0.88">
+    <circle cx="72" cy="188" r="24"/>
+    <circle cx="98" cy="182" r="30"/>
+    <circle cx="128" cy="190" r="22"/>
+    <circle cx="215" cy="154" r="20"/>
+    <circle cx="240" cy="150" r="26"/>
+    <circle cx="264" cy="158" r="18"/>
+  </g>
+  <!-- Cozy hill and little bookshop house -->
+  <path d="M0 306 Q150 250 300 304 L300 420 L0 420 Z" fill="#609966"/>
+  <path d="M0 338 Q130 300 300 340 L300 420 L0 420 Z" fill="#40513b"/>
+  <!-- House -->
+  <rect x="114" y="242" width="72" height="58" rx="3" fill="#fff8eb"/>
+  <polygon points="104,244 150,210 196,244" fill="#d97757"/>
+  <rect x="142" y="266" width="16" height="34" rx="8" fill="#7c4a2d"/>
+  <rect x="122" y="254" width="14" height="14" rx="2" fill="#facc15"/>
+  <rect x="164" y="254" width="14" height="14" rx="2" fill="#facc15"/>
+  <rect x="0" y="0" width="10" height="420" fill="#000" opacity="0.07"/>
+  <!-- Title -->
+  <text x="150" y="70" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="12" fill="#2c4a52" letter-spacing="2">정세랑 장편소설</text>
+  <text x="150" y="114" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="28" font-weight="700" fill="#18303b">하늘 마을의</text>
+  <text x="150" y="148" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="28" font-weight="700" fill="#18303b">작은 서점</text>
+  <text x="150" y="388" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="12" fill="#f1f5f9" letter-spacing="4">창비</text>
+</svg>

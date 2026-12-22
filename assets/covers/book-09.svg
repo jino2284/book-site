@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420">
+  <defs>
+    <linearGradient id="bg9" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#d1fae5"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="420" fill="url(#bg9)"/>
+  <!-- Calm concentric botanical rings -->
+  <circle cx="150" cy="244" r="82" fill="none" stroke="#10b981" stroke-width="1.5" opacity="0.35"/>
+  <circle cx="150" cy="244" r="56" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="150" cy="244" r="30" fill="#059669" opacity="0.16"/>
+  <!-- Leaf icon inside -->
+  <path d="M150 218 C168 228 172 252 150 270 C128 252 132 228 150 218 Z" fill="#047857"/>
+  <line x1="150" y1="226" x2="150" y2="270" stroke="#ecfdf5" stroke-width="1.8"/>
+  <rect x="0" y="0" width="10" height="420" fill="#000" opacity="0.06"/>
+  <text x="150" y="64" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="11.5" fill="#047857" letter-spacing="2">하루 30분 미니멀 루틴</text>
+  <text x="150" y="108" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="29" font-weight="700" fill="#064e3b">고요한 습관의 힘</text>
+  <text x="150" y="364" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="12" fill="#065f46">한소윤 지음</text>
+  <text x="150" y="392" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="11" letter-spacing="3" fill="#047857">다산북스</text>
+</svg>
