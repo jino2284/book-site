@@ -1,0 +1,6 @@
+{
+  "name": "서재문고 — 온라인 도서 스토어",
+  "description": "HTML, CSS, JavaScript 및 Fetch API로 제작한 온라인 도서 쇼핑몰 과제 프로젝트입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

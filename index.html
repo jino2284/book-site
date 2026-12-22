@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>서재문고 — 온라인 도서 스토어</title>
+    <meta
+      name="description"
+      content="HTML, CSS, JavaScript 및 Fetch API로 제작한 온라인 도서 쇼핑몰 과제 프로젝트입니다."
+    />
+    <meta property="og:title" content="서재문고 — 온라인 도서 스토어" />
+    <meta
+      property="og:description"
+      content="HTML, CSS, JavaScript 및 Fetch API로 제작한 온라인 도서 쇼핑몰 과제 프로젝트입니다."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- 상단 브랜드 유틸리티 바 -->
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="utility-brands" role="tablist" aria-label="도서 채널">
+          <button type="button" class="brand-tab is-active" data-channel="all">서재문고</button>
+          <button type="button" class="brand-tab" data-channel="eBook">eBook</button>
+          <button type="button" class="brand-tab" data-channel="외국도서">외국도서</button>
+          <button type="button" class="brand-tab" data-channel="IT·컴퓨터">IT서재</button>
+          <button type="button" class="brand-tab" data-channel="경제·경영">경제·경영</button>
+        </div>
+        <div class="utility-links">
+          <button type="button" class="utility-link" id="openWishlistUtilBtn">
+            찜한도서 <span id="utilWishlistCount" class="tabular-nums">0</span>
+          </button>
+          <span class="utility-sep" aria-hidden="true">|</span>
+          <button type="button" class="utility-link" id="openOrdersBtn">주문배송</button>
+          <span class="utility-sep" aria-hidden="true">|</span>
+          <button type="button" class="utility-link" id="openCouponModalBtn">혜택·쿠폰</button>
+          <span class="utility-sep" aria-hidden="true">|</span>
+          <button type="button" class="utility-link" id="openHelpBtn">고객센터</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 메인 헤더 -->
+    <header class="site-header" id="siteHeader">
+      <div class="container header-main">
+        <!-- 로고 -->
+        <a href="#top" class="site-logo" id="logoResetBtn" aria-label="서재문고 홈으로 이동">
+          <svg class="logo-mark" viewBox="0 0 36 32" width="34" height="30" aria-hidden="true">
+            <path d="M4 6 C11 6 16 8 18 12 C20 8 25 6 32 6 L32 26 C25 26 20 27.5 18 30 C16 27.5 11 26 4 26 Z" fill="#e8f5e9" stroke="#3d8b37" stroke-width="2.2" stroke-linejoin="round" />
+            <line x1="18" y1="12" x2="18" y2="29" stroke="#3d8b37" stroke-width="2" />
+            <circle cx="24.5" cy="14" r="2.2" fill="#2d3a8c" />
+          </svg>
+          <span class="logo-en">SEOJAE</span>
+          <span class="logo-kr">서재문고</span>
+        </a>
+
+        <!-- 검색 바 -->
+        <form class="search-form" id="searchForm" role="search" autocomplete="off">
+          <label for="searchScope" class="sr-only">검색 범위</label>
+          <select id="searchScope" class="search-scope" aria-label="검색 범위 선택">
+            <option value="all">통합검색</option>
+            <option value="title">도서명</option>
+            <option value="author">저자</option>
+            <option value="publisher">출판사</option>
+          </select>
+          <span class="search-divider" aria-hidden="true"></span>
+          <label for="searchInput" class="sr-only">도서 검색어 입력</label>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="흰 밤 검은 낮, 천명관, 프론트엔드 등 도서를 검색해 보세요"
+          />
+          <button
+            type="button"
+            id="searchClearBtn"
+            class="search-clear-btn"
+            aria-label="검색어 지우기"
+            hidden
+          >
+            &times;
+          </button>
+          <button type="submit" class="search-submit-btn" aria-label="검색 실행">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+          </button>
+          <!-- 실시간 자동완성 드롭다운 -->
+          <div id="searchSuggest" class="search-suggest" role="listbox" hidden></div>
+        </form>
+
+        <!-- 우측 아이콘 액션 -->
+        <div class="header-actions">
+          <button type="button" class="icon-action-btn" id="openCartBtn" aria-label="장바구니 열기">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="20" r="1.5" />
+              <circle cx="18" cy="20" r="1.5" />
+              <path d="M2 3h3l2.4 12.2a1.8 1.8 0 0 0 1.8 1.5h9.6a1.8 1.8 0 0 0 1.8-1.4L22 7H6" />
+            </svg>
+            <span class="cart-badge tabular-nums" id="headerCartCount">0</span>
+          </button>
+          <button type="button" class="profile-action-btn" id="openWishlistBtn" aria-label="내 서재 및 찜한 도서">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 카테고리 내비게이션 바 -->
+      <nav class="main-nav" aria-label="주요 도서 카테고리">
+        <div class="container main-nav-inner">
+          <div class="nav-left">
+            <button type="button" class="menu-toggle-btn" id="categoryMenuBtn" aria-label="전체 카테고리 보기" aria-expanded="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="18" x2="20" y2="18" />
+              </svg>
+            </button>
+            <ul class="nav-list">
+              <li><button type="button" class="nav-link is-highlight" data-nav-filter="best">베스트</button></li>
+              <li><button type="button" class="nav-link" data-nav-filter="new">신상품</button></li>
+              <li><a href="#todayPickSection" class="nav-link">오늘의 선택</a></li>
+              <li><button type="button" class="nav-link" data-nav-category="국내도서">국내도서</button></li>
+              <li><button type="button" class="nav-link" data-nav-category="외국도서">외국도서</button></li>
+              <li><button type="button" class="nav-link" data-nav-category="eBook">eBook</button></li>
+              <li><button type="button" class="nav-link" data-nav-category="경제·경영">경제·경영</button></li>
+              <li><button type="button" class="nav-link" data-nav-category="IT·컴퓨터">IT·컴퓨터</button></li>
+            </ul>
+          </div>
+          <div class="nav-right">
+            <button type="button" class="nav-sub-link" id="navMissionBtn">오늘의 미션</button>
+            <button type="button" class="nav-sub-link" id="navEventsBtn">할인혜택</button>
+            <button type="button" class="nav-sub-link" id="navResetAllBtn">전체보기</button>
+          </div>
+        </div>
+        <!-- 전체 카테고리 드롭다운 패널 -->
+        <div class="category-mega-panel" id="categoryMegaPanel" hidden>
+          <div class="container mega-grid">
+            <div class="mega-col">
+              <h3>국내도서</h3>
+              <button type="button" data-mega-category="국내도서">한국소설 · 장편소설</button>
+              <button type="button" data-mega-category="국내도서">취미 · 실용 · 퍼즐</button>
+              <button type="button" data-mega-filter="best">주간 종합 베스트</button>
+            </div>
+            <div class="mega-col">
+              <h3>전문 · 실용</h3>
+              <button type="button" data-mega-category="경제·경영">경제전망 · 재테크</button>
+              <button type="button" data-mega-category="IT·컴퓨터">웹 개발 · 프론트엔드</button>
+              <button type="button" data-mega-category="IT·컴퓨터">자료구조 · 알고리즘</button>
+            </div>
+            <div class="mega-col">
+              <h3>eBook · 원서</h3>
+              <button type="button" data-mega-category="eBook">인기 eBook</button>
+              <button type="button" data-mega-category="외국도서">해외 원서 · UX 디자인</button>
+              <button type="button" data-mega-filter="new">이달의 신간 전체</button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- 1. 히어로 배너 + 우측 스포트라이트 / 미션 카드 -->
+      <section class="hero-section" aria-label="추천 기획전 및 프로모션">
+        <div class="container hero-grid">
+          <!-- 좌측 메인 캐러셀 배너 (fetch('./data/banners.json') 로드) -->
+          <div class="hero-carousel" id="heroCarousel">
+            <div class="hero-slides" id="heroSlides" aria-live="polite">
+              <div class="skeleton-hero">배너 데이터를 불러오는 중입니다...</div>
+            </div>
+            <div class="hero-controls">
+              <button type="button" class="hero-ctrl-btn" id="heroPauseBtn" aria-label="자동 재생 일시정지">
+                <span id="heroPauseIcon">❚❚</span>
+              </button>
+              <div class="hero-pager">
+                <button type="button" class="hero-arrow-btn" id="heroPrevBtn" aria-label="이전 배너">&lsaquo;</button>
+                <span class="hero-counter tabular-nums" id="heroCounter">1 / 4</span>
+                <button type="button" class="hero-arrow-btn" id="heroNextBtn" aria-label="다음 배너">&rsaquo;</button>
+              </div>
+              <button type="button" class="hero-all-btn" id="heroAllEventsBtn">전체보기</button>
+            </div>
+          </div>
+
+          <!-- 우측 스포트라이트 + 미션 쿠폰 카드 -->
+          <aside class="hero-side">
+            <article class="spotlight-card" id="heroSpotlightCard" tabindex="0" role="button" aria-label="스도쿠 300 스프링북 상세보기">
+              <div class="spotlight-media">
+                <img
+                  src="./assets/covers/book-06.svg"
+                  alt="스도쿠 300 스프링북 표지"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="spotlight-body">
+                <span class="spotlight-kicker">바로펀딩 · 인기</span>
+                <h2 class="spotlight-title">스도쿠 입문부터<br />초중급까지 300제</h2>
+              </div>
+            </article>
+
+            <button type="button" class="mission-card" id="claimCouponBtn">
+              <div class="mission-copy">
+                <strong id="missionTitle">미션 수행하고<br />선착순 3,000원 쿠폰 받기</strong>
+                <span class="mission-status" id="missionStatus">클릭하여 즉시 발급</span>
+              </div>
+              <div class="mission-visual" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="54" height="54">
+                  <rect x="10" y="12" width="44" height="42" rx="10" fill="#fde68a" />
+                  <rect x="14" y="18" width="36" height="32" rx="7" fill="#ffffff" />
+                  <circle cx="38" cy="36" r="14" fill="#3d8b37" />
+                  <path d="M32 36 L36.5 40.5 L45 31.5" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 2. 퀵 아이콘 메뉴 바 -->
+      <section class="quick-menu-section" aria-label="빠른 메뉴">
+        <div class="container">
+          <div class="quick-menu-grid">
+            <button type="button" class="quick-item" data-quick="events">
+              <span class="quick-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4 5.7 20.8 8 13.6 2 9.2h7.6z"/></svg>
+              </span>
+              <span class="quick-label">혜택·이벤트</span>
+            </button>
+            <button type="button" class="quick-item" data-quick="coupon">
+              <span class="quick-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M8 8a2.5 2.5 0 1 1 4-2 2.5 2.5 0 1 1 4 2"/></svg>
+              </span>
+              <span class="quick-label">쿠폰받기</span>
+            </button>
+            <button type="button" class="quick-item" data-quick="discount">
+              <span class="quick-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1" fill="currentColor"/><circle cx="14.5" cy="14.5" r="1" fill="currentColor"/></svg>
+              </span>
+              <span class="quick-label">오늘만특가</span>
+            </button>
+            <button type="button" class="quick-item" data-quick="best">
+              <span class="quick-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4M6 4h12v7a6 6 0 0 1-12 0V4zM9 21h6M12 17v4"/></svg>
+              </span>
+              <span class="quick-label">베스트셀러</span>
+            </button>
+            <button type="button" class="quick-item" data-quick="new">
+              <span class="quick-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </span>
+              <span class="quick-label">화제의 신간</span>
+            </button>
+            <button type="button" class="quick-item" data-quick="ebook">
+              <span class="quick-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="6" x2="15" y2="6"/><line x1="9" y1="10" x2="15" y2="10"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg>
+              </span>
+              <span class="quick-label">eBook</span>
+            </button>
+            <button type="button" class="quick-item" data-quick="today">
+              <span class="quick-icon-box" aria-hidden="true">
+                <span class="quick-text-mark">이달의<br />책</span>
+              </span>
+              <span class="quick-label">이달의 책</span>
+            </button>
+            <button type="button" class="quick-item" data-quick="it">
+              <span class="quick-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="5" x2="10" y2="19"/></svg>
+              </span>
+              <span class="quick-label">IT·개발서</span>
+            </button>
+            <button type="button" class="quick-item" data-quick="economy">
+              <span class="quick-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><polyline points="16 7 21 7 21 12"/></svg>
+              </span>
+              <span class="quick-label">경제·경영</span>
+            </button>
+            <button type="button" class="quick-item" data-quick="wishlist">
+              <span class="quick-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+              </span>
+              <span class="quick-label">찜한 도서</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 오늘의 선택 섹션 -->
+      <section class="today-section" id="todayPickSection" aria-labelledby="todayHeading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-group">
+              <h2 class="section-title" id="todayHeading">오늘의 선택</h2>
+              <div class="inline-tabs" id="todayTabs" role="tablist" aria-label="오늘의 선택 분야">
+                <button type="button" class="inline-tab is-active" data-today-cat="all" role="tab" aria-selected="true">전체</button>
+                <button type="button" class="inline-tab" data-today-cat="국내도서" role="tab" aria-selected="false">국내도서</button>
+                <button type="button" class="inline-tab" data-today-cat="외국도서" role="tab" aria-selected="false">외국도서</button>
+                <button type="button" class="inline-tab" data-today-cat="eBook" role="tab" aria-selected="false">eBook</button>
+                <button type="button" class="inline-tab" data-today-cat="경제·경영" role="tab" aria-selected="false">경제·경영</button>
+                <button type="button" class="inline-tab" data-today-cat="IT·컴퓨터" role="tab" aria-selected="false">IT·컴퓨터</button>
+              </div>
+            </div>
+            <button type="button" class="section-more-btn" id="todayMoreBtn">더보기 +</button>
+          </div>
+
+          <div class="today-showcase" id="todayShowcase">
+            <!-- JS가 fetch 데이터로 렌더링 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 전체 도서 / 베스트셀러 카탈로그 -->
+      <section class="catalog-section" id="catalogSection" aria-labelledby="catalogHeading">
+        <div class="container">
+          <div class="section-header catalog-header">
+            <div class="section-title-group">
+              <h2 class="section-title" id="catalogHeading">베스트셀러 · 전체 도서</h2>
+              <span class="catalog-count tabular-nums" id="catalogResultCount">총 12권</span>
+            </div>
+
+            <div class="catalog-toolbar">
+              <div class="filter-segments" id="catalogFilterTabs" role="tablist" aria-label="카탈로그 카테고리 필터">
+                <button type="button" class="seg-btn is-active" data-cat="all">전체</button>
+                <button type="button" class="seg-btn" data-cat="best">베스트</button>
+                <button type="button" class="seg-btn" data-cat="new">신간</button>
+                <button type="button" class="seg-btn" data-cat="국내도서">국내도서</button>
+                <button type="button" class="seg-btn" data-cat="외국도서">외국도서</button>
+                <button type="button" class="seg-btn" data-cat="eBook">eBook</button>
+                <button type="button" class="seg-btn" data-cat="경제·경영">경제·경영</button>
+                <button type="button" class="seg-btn" data-cat="IT·컴퓨터">IT·컴퓨터</button>
+              </div>
+
+              <label for="sortSelect" class="sr-only">정렬 기준</label>
+              <select id="sortSelect" class="sort-select" aria-label="도서 정렬 기준">
+                <option value="rank">인기순</option>
+                <option value="newest">최신출간순</option>
+                <option value="rating">평점높은순</option>
+                <option value="priceAsc">낮은가격순</option>
+                <option value="priceDesc">높은가격순</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 검색어 활성 배너 -->
+          <div class="active-query-bar" id="activeQueryBar" hidden>
+            <p id="activeQueryText"></p>
+            <button type="button" class="reset-filter-btn" id="resetFiltersBtn">필터 초기화</button>
+          </div>
+
+          <!-- 도서 카드 그리드 -->
+          <div class="book-grid" id="bookGrid" aria-live="polite">
+            <!-- JS가 fetch('./data/books.json') 결과 렌더링 -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo">SEOJAE 서재문고</div>
+          <p class="footer-desc">
+            HTML5, CSS3, Vanilla JavaScript, Fetch API를 활용해 제작한 온라인 도서 스토어 과제용 웹 애플리케이션입니다.
+            모든 도서 카탈로그·배너·리뷰 데이터는 로컬 JSON 엔드포인트에서 <code>fetch()</code>로 비동기 로드됩니다.
+          </p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h3>바로가기</h3>
+            <button type="button" data-footer-cat="best">주간 베스트셀러</button>
+            <button type="button" data-footer-cat="new">화제의 신간</button>
+            <button type="button" data-footer-cat="eBook">eBook 서재</button>
+            <button type="button" data-footer-cat="IT·컴퓨터">IT · 컴퓨터</button>
+          </div>
+          <div class="footer-col">
+            <h3>고객지원</h3>
+            <button type="button" id="footerOrdersBtn">주문/배송 조회</button>
+            <button type="button" id="footerWishlistBtn">찜한 도서 목록</button>
+            <button type="button" id="footerCouponBtn">할인 쿠폰함</button>
+            <button type="button" id="footerHelpBtn">이용 안내</button>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 서재문고 (SEOJAE BOOK). Web Programming Assignment Project.</span>
+        <span>고객센터 1544-0000 · 평일 09:00 ~ 18:00</span>
+      </div>
+    </footer>
+
+    <!-- 우측 하단 최근 본 도서 플로팅 버튼 -->
+    <div class="floating-recent-wrap">
+      <button type="button" class="floating-recent-btn" id="recentToggleBtn" aria-label="최근 본 도서 보기">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <polyline points="12 7 12 12 15 14" />
+        </svg>
+        <span class="floating-badge tabular-nums" id="recentCountBadge">0</span>
+      </button>
+      <div class="recent-popover" id="recentPopover" hidden>
+        <div class="recent-popover-head">
+          <strong>최근 본 도서</strong>
+          <button type="button" id="clearRecentBtn" class="text-btn">전체삭제</button>
+        </div>
+        <div class="recent-popover-list" id="recentList"></div>
+      </div>
+    </div>
+
+    <!-- 도서 상세 모달 -->
+    <div class="modal-backdrop" id="bookDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailBookTitle" hidden>
+      <div class="modal-sheet modal-sheet-lg">
+        <div class="modal-head">
+          <h2 id="detailBookTitle">도서 상세정보</h2>
+          <button type="button" class="modal-close-btn" data-close-modal="bookDetailModal" aria-label="닫기">&times;</button>
+        </div>
+        <div class="modal-body" id="bookDetailBody"></div>
+      </div>
+    </div>
+
+    <!-- 장바구니 슬라이드 드로어 -->
+    <div class="drawer-backdrop" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" hidden>
+      <div class="drawer-panel">
+        <div class="modal-head">
+          <h2 id="cartDrawerTitle">장바구니 <span id="drawerCartCount" class="tabular-nums">(0)</span></h2>
+          <button type="button" class="modal-close-btn" data-close-modal="cartDrawer" aria-label="장바구니 닫기">&times;</button>
+        </div>
+        <div class="drawer-body" id="cartDrawerBody"></div>
+        <div class="drawer-footer" id="cartDrawerFooter"></div>
+      </div>
+    </div>
+
+    <!-- 주문결제 모달 -->
+    <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle" hidden>
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <h2 id="checkoutModalTitle">주문 / 결제</h2>
+          <button type="button" class="modal-close-btn" data-close-modal="checkoutModal" aria-label="닫기">&times;</button>
+        </div>
+        <div class="modal-body" id="checkoutModalBody"></div>
+      </div>
+    </div>
+
+    <!-- 공용 정보 모달 (주문내역 / 찜목록 / 전체 이벤트 / 고객센터) -->
+    <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" hidden>
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <h2 id="infoModalTitle">안내</h2>
+          <button type="button" class="modal-close-btn" data-close-modal="infoModal" aria-label="닫기">&times;</button>
+        </div>
+        <div class="modal-body" id="infoModalBody"></div>
+      </div>
+    </div>
+
+    <!-- 토스트 알림 -->
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
