@@ -29,10 +29,10 @@
       <div class="container utility-inner">
         <div class="utility-brands" role="tablist" aria-label="도서 채널">
           <button type="button" class="brand-tab is-active" data-channel="all">서재문고</button>
-          <button type="button" class="brand-tab" data-channel="eBook">eBook</button>
-          <button type="button" class="brand-tab" data-channel="외국도서">외국도서</button>
-          <button type="button" class="brand-tab" data-channel="IT·컴퓨터">IT서재</button>
-          <button type="button" class="brand-tab" data-channel="경제·경영">경제·경영</button>
+          <button type="button" class="brand-tab" data-channel="판타지 소설">판타지 소설</button>
+          <button type="button" class="brand-tab" data-channel="한국 베스트셀러">한국 베스트셀러</button>
+          <button type="button" class="brand-tab" data-channel="청소년 필독서">청소년 필독서</button>
+          <button type="button" class="brand-tab" data-channel="코딩 · 개발">코딩 · 개발</button>
         </div>
         <div class="utility-links">
           <button type="button" class="utility-link" id="openWishlistUtilBtn">
@@ -77,7 +77,7 @@
             type="search"
             id="searchInput"
             class="search-input"
-            placeholder="흰 밤 검은 낮, 천명관, 프론트엔드 등 도서를 검색해 보세요"
+            placeholder="판타지 소설, 한국 베스트셀러, 청소년 필독서, 파이썬·웹 코딩 검색"
           />
           <button
             type="button"
@@ -132,11 +132,10 @@
               <li><button type="button" class="nav-link is-highlight" data-nav-filter="best">베스트</button></li>
               <li><button type="button" class="nav-link" data-nav-filter="new">신상품</button></li>
               <li><a href="#todayPickSection" class="nav-link">오늘의 선택</a></li>
-              <li><button type="button" class="nav-link" data-nav-category="국내도서">국내도서</button></li>
-              <li><button type="button" class="nav-link" data-nav-category="외국도서">외국도서</button></li>
-              <li><button type="button" class="nav-link" data-nav-category="eBook">eBook</button></li>
-              <li><button type="button" class="nav-link" data-nav-category="경제·경영">경제·경영</button></li>
-              <li><button type="button" class="nav-link" data-nav-category="IT·컴퓨터">IT·컴퓨터</button></li>
+              <li><button type="button" class="nav-link" data-nav-category="판타지 소설">판타지 소설</button></li>
+              <li><button type="button" class="nav-link" data-nav-category="한국 베스트셀러">한국 베스트셀러</button></li>
+              <li><button type="button" class="nav-link" data-nav-category="청소년 필독서">청소년 필독서</button></li>
+              <li><button type="button" class="nav-link" data-nav-category="코딩 · 개발">코딩 · 개발</button></li>
             </ul>
           </div>
           <div class="nav-right">
@@ -149,22 +148,22 @@
         <div class="category-mega-panel" id="categoryMegaPanel" hidden>
           <div class="container mega-grid">
             <div class="mega-col">
-              <h3>국내도서</h3>
-              <button type="button" data-mega-category="국내도서">한국소설 · 장편소설</button>
-              <button type="button" data-mega-category="국내도서">취미 · 실용 · 퍼즐</button>
+              <h3>문학 · 판타지</h3>
+              <button type="button" data-mega-category="판타지 소설">판타지 소설 전체</button>
+              <button type="button" data-mega-category="한국 베스트셀러">한국 문학 베스트셀러</button>
               <button type="button" data-mega-filter="best">주간 종합 베스트</button>
             </div>
             <div class="mega-col">
-              <h3>전문 · 실용</h3>
-              <button type="button" data-mega-category="경제·경영">경제전망 · 재테크</button>
-              <button type="button" data-mega-category="IT·컴퓨터">웹 개발 · 프론트엔드</button>
-              <button type="button" data-mega-category="IT·컴퓨터">자료구조 · 알고리즘</button>
+              <h3>청소년 필독서</h3>
+              <button type="button" data-mega-category="청소년 필독서">청소년 성장 · 문학상</button>
+              <button type="button" data-mega-category="청소년 필독서">청소년 인문 · 에세이</button>
+              <button type="button" data-mega-filter="new">이달의 신간 도서</button>
             </div>
             <div class="mega-col">
-              <h3>eBook · 원서</h3>
-              <button type="button" data-mega-category="eBook">인기 eBook</button>
-              <button type="button" data-mega-category="외국도서">해외 원서 · UX 디자인</button>
-              <button type="button" data-mega-filter="new">이달의 신간 전체</button>
+              <h3>코딩 · 개발</h3>
+              <button type="button" data-mega-category="코딩 · 개발">HTML · CSS · JS 프론트엔드</button>
+              <button type="button" data-mega-category="코딩 · 개발">파이썬 입문 · 워크북</button>
+              <button type="button" data-mega-category="코딩 · 개발">자료구조 · 알고리즘</button>
             </div>
           </div>
         </div>
@@ -195,17 +194,17 @@
 
           <!-- 우측 스포트라이트 + 미션 쿠폰 카드 -->
           <aside class="hero-side">
-            <article class="spotlight-card" id="heroSpotlightCard" tabindex="0" role="button" aria-label="스도쿠 300 스프링북 상세보기">
+            <article class="spotlight-card" id="heroSpotlightCard" tabindex="0" role="button" aria-label="그림으로 배우는 파이썬 입문 상세보기">
               <div class="spotlight-media">
                 <img
                   src="./assets/covers/book-06.svg"
-                  alt="스도쿠 300 스프링북 표지"
+                  alt="그림으로 배우는 파이썬 입문 표지"
                   referrerpolicy="no-referrer"
                 />
               </div>
               <div class="spotlight-body">
-                <span class="spotlight-kicker">바로펀딩 · 인기</span>
-                <h2 class="spotlight-title">스도쿠 입문부터<br />초중급까지 300제</h2>
+                <span class="spotlight-kicker">바로펀딩 · 코딩입문</span>
+                <h2 class="spotlight-title">그림으로 배우는<br />파이썬 입문 스프링북</h2>
               </div>
             </article>
 
@@ -231,11 +230,47 @@
       <section class="quick-menu-section" aria-label="빠른 메뉴">
         <div class="container">
           <div class="quick-menu-grid">
-            <button type="button" class="quick-item" data-quick="events">
+            <button type="button" class="quick-item" data-quick="fantasy">
               <span class="quick-icon-box" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4 5.7 20.8 8 13.6 2 9.2h7.6z"/></svg>
               </span>
-              <span class="quick-label">혜택·이벤트</span>
+              <span class="quick-label">판타지 소설</span>
+            </button>
+            <button type="button" class="quick-item" data-quick="kbest">
+              <span class="quick-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4M6 4h12v7a6 6 0 0 1-12 0V4zM9 21h6M12 17v4"/></svg>
+              </span>
+              <span class="quick-label">한국 베스트</span>
+            </button>
+            <button type="button" class="quick-item" data-quick="teen">
+              <span class="quick-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </span>
+              <span class="quick-label">청소년 필독</span>
+            </button>
+            <button type="button" class="quick-item" data-quick="coding">
+              <span class="quick-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="5" x2="10" y2="19"/></svg>
+              </span>
+              <span class="quick-label">코딩 · 개발</span>
+            </button>
+            <button type="button" class="quick-item" data-quick="best">
+              <span class="quick-icon-box" aria-hidden="true">
+                <span class="quick-text-mark">종합<br />베스트</span>
+              </span>
+              <span class="quick-label">베스트셀러</span>
+            </button>
+            <button type="button" class="quick-item" data-quick="new">
+              <span class="quick-icon-box" aria-hidden="true">
+                <span class="quick-text-mark">이달의<br />신간</span>
+              </span>
+              <span class="quick-label">화제의 신간</span>
+            </button>
+            <button type="button" class="quick-item" data-quick="today">
+              <span class="quick-icon-box" aria-hidden="true">
+                <span class="quick-text-mark">오늘의<br />선택</span>
+              </span>
+              <span class="quick-label">MD 추천</span>
             </button>
             <button type="button" class="quick-item" data-quick="coupon">
               <span class="quick-icon-box" aria-hidden="true">
@@ -243,47 +278,11 @@
               </span>
               <span class="quick-label">쿠폰받기</span>
             </button>
-            <button type="button" class="quick-item" data-quick="discount">
+            <button type="button" class="quick-item" data-quick="events">
               <span class="quick-icon-box" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1" fill="currentColor"/><circle cx="14.5" cy="14.5" r="1" fill="currentColor"/></svg>
               </span>
-              <span class="quick-label">오늘만특가</span>
-            </button>
-            <button type="button" class="quick-item" data-quick="best">
-              <span class="quick-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4M6 4h12v7a6 6 0 0 1-12 0V4zM9 21h6M12 17v4"/></svg>
-              </span>
-              <span class="quick-label">베스트셀러</span>
-            </button>
-            <button type="button" class="quick-item" data-quick="new">
-              <span class="quick-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-              </span>
-              <span class="quick-label">화제의 신간</span>
-            </button>
-            <button type="button" class="quick-item" data-quick="ebook">
-              <span class="quick-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="6" x2="15" y2="6"/><line x1="9" y1="10" x2="15" y2="10"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg>
-              </span>
-              <span class="quick-label">eBook</span>
-            </button>
-            <button type="button" class="quick-item" data-quick="today">
-              <span class="quick-icon-box" aria-hidden="true">
-                <span class="quick-text-mark">이달의<br />책</span>
-              </span>
-              <span class="quick-label">이달의 책</span>
-            </button>
-            <button type="button" class="quick-item" data-quick="it">
-              <span class="quick-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="5" x2="10" y2="19"/></svg>
-              </span>
-              <span class="quick-label">IT·개발서</span>
-            </button>
-            <button type="button" class="quick-item" data-quick="economy">
-              <span class="quick-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><polyline points="16 7 21 7 21 12"/></svg>
-              </span>
-              <span class="quick-label">경제·경영</span>
+              <span class="quick-label">기획전</span>
             </button>
             <button type="button" class="quick-item" data-quick="wishlist">
               <span class="quick-icon-box" aria-hidden="true">
@@ -303,11 +302,10 @@
               <h2 class="section-title" id="todayHeading">오늘의 선택</h2>
               <div class="inline-tabs" id="todayTabs" role="tablist" aria-label="오늘의 선택 분야">
                 <button type="button" class="inline-tab is-active" data-today-cat="all" role="tab" aria-selected="true">전체</button>
-                <button type="button" class="inline-tab" data-today-cat="국내도서" role="tab" aria-selected="false">국내도서</button>
-                <button type="button" class="inline-tab" data-today-cat="외국도서" role="tab" aria-selected="false">외국도서</button>
-                <button type="button" class="inline-tab" data-today-cat="eBook" role="tab" aria-selected="false">eBook</button>
-                <button type="button" class="inline-tab" data-today-cat="경제·경영" role="tab" aria-selected="false">경제·경영</button>
-                <button type="button" class="inline-tab" data-today-cat="IT·컴퓨터" role="tab" aria-selected="false">IT·컴퓨터</button>
+                <button type="button" class="inline-tab" data-today-cat="판타지 소설" role="tab" aria-selected="false">판타지 소설</button>
+                <button type="button" class="inline-tab" data-today-cat="한국 베스트셀러" role="tab" aria-selected="false">한국 베스트셀러</button>
+                <button type="button" class="inline-tab" data-today-cat="청소년 필독서" role="tab" aria-selected="false">청소년 필독서</button>
+                <button type="button" class="inline-tab" data-today-cat="코딩 · 개발" role="tab" aria-selected="false">코딩 · 개발</button>
               </div>
             </div>
             <button type="button" class="section-more-btn" id="todayMoreBtn">더보기 +</button>
@@ -331,13 +329,12 @@
             <div class="catalog-toolbar">
               <div class="filter-segments" id="catalogFilterTabs" role="tablist" aria-label="카탈로그 카테고리 필터">
                 <button type="button" class="seg-btn is-active" data-cat="all">전체</button>
+                <button type="button" class="seg-btn" data-cat="판타지 소설">판타지 소설</button>
+                <button type="button" class="seg-btn" data-cat="한국 베스트셀러">한국 베스트셀러</button>
+                <button type="button" class="seg-btn" data-cat="청소년 필독서">청소년 필독서</button>
+                <button type="button" class="seg-btn" data-cat="코딩 · 개발">코딩 · 개발</button>
                 <button type="button" class="seg-btn" data-cat="best">베스트</button>
                 <button type="button" class="seg-btn" data-cat="new">신간</button>
-                <button type="button" class="seg-btn" data-cat="국내도서">국내도서</button>
-                <button type="button" class="seg-btn" data-cat="외국도서">외국도서</button>
-                <button type="button" class="seg-btn" data-cat="eBook">eBook</button>
-                <button type="button" class="seg-btn" data-cat="경제·경영">경제·경영</button>
-                <button type="button" class="seg-btn" data-cat="IT·컴퓨터">IT·컴퓨터</button>
               </div>
 
               <label for="sortSelect" class="sr-only">정렬 기준</label>
@@ -378,10 +375,10 @@
         <div class="footer-cols">
           <div class="footer-col">
             <h3>바로가기</h3>
-            <button type="button" data-footer-cat="best">주간 베스트셀러</button>
-            <button type="button" data-footer-cat="new">화제의 신간</button>
-            <button type="button" data-footer-cat="eBook">eBook 서재</button>
-            <button type="button" data-footer-cat="IT·컴퓨터">IT · 컴퓨터</button>
+            <button type="button" data-footer-cat="판타지 소설">판타지 소설</button>
+            <button type="button" data-footer-cat="한국 베스트셀러">한국 베스트셀러</button>
+            <button type="button" data-footer-cat="청소년 필독서">청소년 필독서</button>
+            <button type="button" data-footer-cat="코딩 · 개발">코딩 · 개발</button>
           </div>
           <div class="footer-col">
             <h3>고객지원</h3>

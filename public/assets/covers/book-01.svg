@@ -1,29 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420">
   <defs>
-    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#dfe3e8"/>
-      <stop offset="55%" stop-color="#9ca4b0"/>
-      <stop offset="100%" stop-color="#2c313a"/>
+    <linearGradient id="skyFant1" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#312e81"/>
     </linearGradient>
-    <radialGradient id="moon1" cx="68%" cy="34%" r="36%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
-      <stop offset="55%" stop-color="#dce2ea" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#2c313a" stop-opacity="0"/>
+    <radialGradient id="starGlow1" cx="50%" cy="58%" r="36%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#818cf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="300" height="420" fill="url(#bg1)"/>
-  <rect width="300" height="420" fill="url(#moon1)"/>
-  <!-- Horizon & silhouette -->
-  <path d="M0 280 Q80 264 160 278 T300 268 L300 420 L0 420 Z" fill="#1f242c" opacity="0.92"/>
-  <path d="M0 308 Q95 298 185 312 T300 302 L300 420 L0 420 Z" fill="#12161c"/>
-  <!-- Minimalist spine crease -->
-  <rect x="0" y="0" width="10" height="420" fill="#000000" opacity="0.14"/>
-  <line x1="11" y1="0" x2="11" y2="420" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1"/>
-  <!-- Typography -->
-  <text x="155" y="64" text-anchor="middle" font-family="'Noto Serif KR', Georgia, serif" font-size="14" letter-spacing="5" fill="#1f242c" font-weight="600">천명관 장편소설</text>
-  <line x1="126" y1="80" x2="184" y2="80" stroke="#1f242c" stroke-width="1" opacity="0.5"/>
-  <text x="155" y="166" text-anchor="middle" font-family="'Noto Serif KR', Georgia, serif" font-size="38" fill="#11151b" font-weight="700" letter-spacing="3">흰 밤</text>
-  <text x="155" y="216" text-anchor="middle" font-family="'Noto Serif KR', Georgia, serif" font-size="38" fill="#f7f8fa" font-weight="700" letter-spacing="3">검은 낮</text>
-  <text x="155" y="362" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#c5ccd6" letter-spacing="2">경계 위를 걷는 인간들의 기록</text>
-  <text x="155" y="392" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="12" fill="#e5e9f0" letter-spacing="4">문학동네</text>
+  <rect width="300" height="420" fill="url(#skyFant1)"/>
+  <rect width="300" height="420" fill="url(#starGlow1)"/>
+  <!-- Golden alchemy circle & starlight arch -->
+  <circle cx="150" cy="246" r="74" fill="none" stroke="#fbbf24" stroke-width="1.4" opacity="0.72"/>
+  <circle cx="150" cy="246" r="56" fill="none" stroke="#fde68a" stroke-width="1" stroke-dasharray="4 4" opacity="0.7"/>
+  <polygon points="150,186 164,228 208,228 172,254 186,296 150,270 114,296 128,254 92,228 136,228" fill="none" stroke="#fde047" stroke-width="1.5" opacity="0.85"/>
+  <!-- Crescent moon & stars -->
+  <circle cx="150" cy="246" r="10" fill="#fef08a"/>
+  <circle cx="52" cy="84" r="2" fill="#fde047"/>
+  <circle cx="252" cy="72" r="2.5" fill="#fef08a"/>
+  <circle cx="242" cy="188" r="2" fill="#c7d2fe"/>
+  <circle cx="58" cy="316" r="2" fill="#fde047"/>
+  <circle cx="236" cy="332" r="2.2" fill="#fde68a"/>
+  <!-- Spine crease -->
+  <rect x="0" y="0" width="10" height="420" fill="#000" opacity="0.28"/>
+  <text x="150" y="54" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" letter-spacing="3" fill="#fde68a" font-weight="700">FANTASY NOVEL</text>
+  <text x="150" y="102" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="27" font-weight="700" fill="#ffffff">별빛 도서관의</text>
+  <text x="150" y="138" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="30" font-weight="700" fill="#fde047">연금술사</text>
+  <text x="150" y="364" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="12" fill="#e0e7ff">윤하린 장편소설</text>
+  <text x="150" y="392" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="12" letter-spacing="4" fill="#fbbf24">황금가지</text>
 </svg>

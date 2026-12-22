@@ -1,34 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420">
-  <defs>
-    <linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#8ecae6"/>
-      <stop offset="60%" stop-color="#d8f0fa"/>
-      <stop offset="100%" stop-color="#fefae0"/>
-    </linearGradient>
-  </defs>
-  <rect width="300" height="420" fill="url(#sky4)"/>
-  <!-- Soft clouds -->
-  <g fill="#ffffff" opacity="0.88">
-    <circle cx="72" cy="188" r="24"/>
-    <circle cx="98" cy="182" r="30"/>
-    <circle cx="128" cy="190" r="22"/>
-    <circle cx="215" cy="154" r="20"/>
-    <circle cx="240" cy="150" r="26"/>
-    <circle cx="264" cy="158" r="18"/>
+  <rect width="300" height="420" fill="#0f172a"/>
+  <rect x="0" y="0" width="300" height="8" fill="#38bdf8"/>
+  <g transform="translate(36, 206)" opacity="0.95">
+    <rect x="0" y="0" width="228" height="128" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.2"/>
+    <circle cx="18" cy="16" r="4" fill="#f87171"/>
+    <circle cx="32" cy="16" r="4" fill="#fbbf24"/>
+    <circle cx="46" cy="16" r="4" fill="#34d399"/>
+    <text x="18" y="48" font-family="monospace" font-size="12" fill="#38bdf8">const res = await fetch(</text>
+    <text x="28" y="68" font-family="monospace" font-size="12" fill="#a7f3d0">'./data/books.json'</text>
+    <text x="18" y="88" font-family="monospace" font-size="12" fill="#38bdf8">);</text>
+    <text x="18" y="108" font-family="monospace" font-size="12" fill="#e2e8f0">renderStore(await res.json());</text>
   </g>
-  <!-- Cozy hill and little bookshop house -->
-  <path d="M0 306 Q150 250 300 304 L300 420 L0 420 Z" fill="#609966"/>
-  <path d="M0 338 Q130 300 300 340 L300 420 L0 420 Z" fill="#40513b"/>
-  <!-- House -->
-  <rect x="114" y="242" width="72" height="58" rx="3" fill="#fff8eb"/>
-  <polygon points="104,244 150,210 196,244" fill="#d97757"/>
-  <rect x="142" y="266" width="16" height="34" rx="8" fill="#7c4a2d"/>
-  <rect x="122" y="254" width="14" height="14" rx="2" fill="#facc15"/>
-  <rect x="164" y="254" width="14" height="14" rx="2" fill="#facc15"/>
-  <rect x="0" y="0" width="10" height="420" fill="#000" opacity="0.07"/>
-  <!-- Title -->
-  <text x="150" y="70" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="12" fill="#2c4a52" letter-spacing="2">정세랑 장편소설</text>
-  <text x="150" y="114" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="28" font-weight="700" fill="#18303b">하늘 마을의</text>
-  <text x="150" y="148" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="28" font-weight="700" fill="#18303b">작은 서점</text>
-  <text x="150" y="388" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="12" fill="#f1f5f9" letter-spacing="4">창비</text>
+  <rect x="0" y="0" width="10" height="420" fill="#000" opacity="0.28"/>
+  <text x="36" y="54" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" fill="#38bdf8" letter-spacing="1.5">HTML · CSS · JS · FETCH</text>
+  <text x="36" y="100" font-family="'Noto Sans KR', sans-serif" font-size="27" font-weight="800" fill="#ffffff">모던 웹</text>
+  <text x="36" y="136" font-family="'Noto Sans KR', sans-serif" font-size="27" font-weight="800" fill="#ffffff">프론트엔드 교과서</text>
+  <text x="36" y="168" font-family="'Noto Sans KR', sans-serif" font-size="12" fill="#94a3b8">순수 웹 표준으로 완성하는 실전 아키텍처</text>
+  <text x="36" y="388" font-family="'Noto Sans KR', sans-serif" font-size="12" fill="#cbd5e1">김민수 지음</text>
+  <text x="264" y="388" text-anchor="end" font-family="'Noto Sans KR', sans-serif" font-size="12" font-weight="700" fill="#38bdf8">한빛미디어</text>
 </svg>

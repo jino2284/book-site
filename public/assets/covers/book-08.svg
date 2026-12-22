@@ -1,17 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420">
-  <rect width="300" height="420" fill="#ffffff"/>
-  <rect x="0" y="0" width="300" height="196" fill="#18181b"/>
-  <!-- Swiss grid graphic blocks -->
-  <rect x="34" y="222" width="68" height="68" rx="10" fill="#4f46e5"/>
-  <rect x="116" y="222" width="68" height="68" rx="34" fill="#10b981"/>
-  <rect x="198" y="222" width="68" height="68" rx="4" fill="#f43f5e"/>
-  <rect x="34" y="304" width="150" height="22" rx="4" fill="#e4e4e7"/>
-  <rect x="198" y="304" width="68" height="22" rx="4" fill="#18181b"/>
-  <rect x="0" y="0" width="10" height="420" fill="#000" opacity="0.08"/>
-  <text x="34" y="54" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#a1a1aa">O'REILLY DESIGN</text>
-  <text x="34" y="106" font-family="'Plus Jakarta Sans', sans-serif" font-size="31" font-weight="800" fill="#ffffff">Design</text>
-  <text x="34" y="142" font-family="'Plus Jakarta Sans', sans-serif" font-size="31" font-weight="800" fill="#ffffff">Systems</text>
-  <text x="34" y="176" font-family="'Plus Jakarta Sans', sans-serif" font-size="24" font-weight="600" fill="#a5b4fc">Craft</text>
-  <text x="34" y="384" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="600" fill="#18181b">Elena Vance</text>
-  <text x="266" y="384" text-anchor="end" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" fill="#71717a">2nd Edition</text>
+  <defs>
+    <linearGradient id="bg8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#faf5ff"/>
+      <stop offset="100%" stop-color="#ede9fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="420" fill="url(#bg8)"/>
+  <!-- Hourglass illustration -->
+  <g transform="translate(150, 250)">
+    <rect x="-46" y="-66" width="92" height="10" rx="5" fill="#5b21b6"/>
+    <rect x="-46" y="56" width="92" height="10" rx="5" fill="#5b21b6"/>
+    <path d="M-36 -56 L36 -56 L6 0 L36 56 L-36 56 L-6 0 Z" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+    <polygon points="-24,-44 24,-44 4,-8 -4,-8" fill="#c4b5fd"/>
+    <polygon points="-28,50 28,50 8,22 -8,22" fill="#8b5cf6"/>
+    <line x1="0" y1="-4" x2="0" y2="24" stroke="#7c3aed" stroke-width="2" stroke-dasharray="2 3"/>
+  </g>
+  <rect x="0" y="0" width="10" height="420" fill="#000" opacity="0.06"/>
+  <text x="150" y="54" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="700" fill="#6d28d9" letter-spacing="1.5">청소년 문학상 수상작</text>
+  <text x="150" y="102" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="27" font-weight="700" fill="#2e1065">시간을 파는</text>
+  <text x="150" y="138" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="29" font-weight="700" fill="#6d28d9">작은 상점</text>
+  <text x="150" y="364" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="12" fill="#4c1d95">김선영 장편소설</text>
+  <text x="150" y="392" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="11.5" letter-spacing="3" fill="#6d28d9">자음과모음</text>
 </svg>

@@ -1,21 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420">
   <defs>
-    <linearGradient id="bg9" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ecfdf5"/>
-      <stop offset="100%" stop-color="#d1fae5"/>
+    <linearGradient id="bg9" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#450a0a"/>
+      <stop offset="55%" stop-color="#7f1d1d"/>
+      <stop offset="100%" stop-color="#1c1917"/>
     </linearGradient>
   </defs>
   <rect width="300" height="420" fill="url(#bg9)"/>
-  <!-- Calm concentric botanical rings -->
-  <circle cx="150" cy="244" r="82" fill="none" stroke="#10b981" stroke-width="1.5" opacity="0.35"/>
-  <circle cx="150" cy="244" r="56" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.5"/>
-  <circle cx="150" cy="244" r="30" fill="#059669" opacity="0.16"/>
-  <!-- Leaf icon inside -->
-  <path d="M150 218 C168 228 172 252 150 270 C128 252 132 228 150 218 Z" fill="#047857"/>
-  <line x1="150" y1="226" x2="150" y2="270" stroke="#ecfdf5" stroke-width="1.8"/>
-  <rect x="0" y="0" width="10" height="420" fill="#000" opacity="0.06"/>
-  <text x="150" y="64" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="11.5" fill="#047857" letter-spacing="2">하루 30분 미니멀 루틴</text>
-  <text x="150" y="108" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="29" font-weight="700" fill="#064e3b">고요한 습관의 힘</text>
-  <text x="150" y="364" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="12" fill="#065f46">한소윤 지음</text>
-  <text x="150" y="392" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="11" letter-spacing="3" fill="#047857">다산북스</text>
+  <!-- Silver sword & dragon crest -->
+  <circle cx="150" cy="244" r="68" fill="none" stroke="#fca5a5" stroke-width="1.2" opacity="0.5"/>
+  <path d="M150 172 L158 278 L150 296 L142 278 Z" fill="#e2e8f0"/>
+  <line x1="150" y1="172" x2="150" y2="294" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="118" y="276" width="64" height="8" rx="3" fill="#cbd5e1"/>
+  <rect x="145" y="284" width="10" height="28" rx="2" fill="#94a3b8"/>
+  <circle cx="150" cy="316" r="7" fill="#ef4444" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="0" y="0" width="10" height="420" fill="#000" opacity="0.28"/>
+  <text x="150" y="54" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" letter-spacing="3" fill="#fca5a5" font-weight="700">EPIC FANTASY</text>
+  <text x="150" y="102" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="28" font-weight="700" fill="#ffffff">용의 심장과</text>
+  <text x="150" y="138" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="30" font-weight="700" fill="#e2e8f0">은빛 검</text>
+  <text x="150" y="366" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="12" fill="#fecaca">강태우 장편소설</text>
+  <text x="150" y="392" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="12" letter-spacing="4" fill="#fca5a5">문학수첩</text>
 </svg>

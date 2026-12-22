@@ -1,13 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420">
-  <rect width="300" height="420" fill="#f5f3ef"/>
-  <!-- Architectural arch and warm sunlit shadow -->
-  <path d="M56 320 L56 196 A94 94 0 0 1 244 196 L244 320 Z" fill="#e2ddd3"/>
-  <path d="M84 320 L84 202 A66 66 0 0 1 216 202 L216 320 Z" fill="#2c3539"/>
-  <!-- Window sunlight beam -->
-  <polygon points="150,152 216,246 216,320 112,320" fill="#d4a373" opacity="0.28"/>
-  <rect x="0" y="0" width="10" height="420" fill="#000" opacity="0.06"/>
-  <text x="150" y="54" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="11" letter-spacing="3" fill="#6b7280">유현준 에세이</text>
-  <text x="150" y="96" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="31" font-weight="700" fill="#1f2933">사유의 건축학</text>
-  <text x="150" y="362" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#52606d">공간이 우리의 집중력을 바꾸는 방식</text>
-  <text x="150" y="392" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="12" letter-spacing="3" fill="#1f2933">을유문화사</text>
+  <defs>
+    <linearGradient id="bg7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="60%" stop-color="#4338ca"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="420" fill="url(#bg7)"/>
+  <!-- Cozy glowing convenience store front -->
+  <rect x="44" y="218" width="212" height="114" rx="6" fill="#fef3c7"/>
+  <rect x="44" y="204" width="212" height="22" rx="4" fill="#ef4444"/>
+  <rect x="44" y="222" width="212" height="6" fill="#22c55e"/>
+  <!-- Store window & door -->
+  <rect x="58" y="242" width="108" height="72" rx="4" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+  <rect x="178" y="242" width="62" height="90" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <line x1="209" y1="242" x2="209" y2="332" stroke="#d97706" stroke-width="1.5"/>
+  <text x="150" y="219" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="800" fill="#ffffff" letter-spacing="2">ALWAYS 24H</text>
+  <rect x="0" y="0" width="10" height="420" fill="#000" opacity="0.22"/>
+  <text x="150" y="56" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="12" fill="#fde68a" letter-spacing="2">김호연 장편소설</text>
+  <text x="150" y="106" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="29" font-weight="700" fill="#ffffff">불편한 골목</text>
+  <text x="150" y="144" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="31" font-weight="700" fill="#fde047">편의점</text>
+  <text x="150" y="378" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="12" letter-spacing="3" fill="#e0e7ff">나무옆의자</text>
 </svg>

@@ -179,27 +179,25 @@ function showToast(message) {
    히어로 배너 캐러셀 렌더링 & 제어
    ========================================================================== */
 function getBannerArtSvg(artType) {
-  if (artType === 'trophy') {
+  if (artType === 'fantasy') {
     return `
       <svg viewBox="0 0 220 190" width="210" height="180" aria-hidden="true">
         <defs>
-          <linearGradient id="trophyGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#86efac"/>
-            <stop offset="50%" stop-color="#60a5fa"/>
-            <stop offset="100%" stop-color="#a78bfa"/>
+          <linearGradient id="fantGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fde047"/>
+            <stop offset="50%" stop-color="#818cf8"/>
+            <stop offset="100%" stop-color="#c084fc"/>
           </linearGradient>
         </defs>
-        <circle cx="110" cy="86" r="76" fill="url(#trophyGrad)" opacity="0.16"/>
-        <path d="M68 42 H152 V84 C152 110 134 128 110 128 C86 128 68 110 68 84 Z" fill="url(#trophyGrad)"/>
-        <path d="M68 54 H48 C48 84 58 98 74 100" fill="none" stroke="url(#trophyGrad)" stroke-width="9" stroke-linecap="round"/>
-        <path d="M152 54 H172 C172 84 162 98 146 100" fill="none" stroke="url(#trophyGrad)" stroke-width="9" stroke-linecap="round"/>
-        <rect x="98" y="124" width="24" height="24" fill="url(#trophyGrad)"/>
-        <rect x="76" y="146" width="68" height="14" rx="7" fill="#e0f2fe"/>
-        <polygon points="110,60 116,74 131,75 119,85 123,100 110,92 97,100 101,85 89,75 104,74" fill="#ffffff" opacity="0.9"/>
-        <circle cx="44" cy="36" r="4" fill="#fde047"/>
-        <circle cx="182" cy="44" r="3.5" fill="#f472b6"/>
-        <circle cx="176" cy="126" r="4.5" fill="#86efac"/>
-        <circle cx="38" cy="118" r="3" fill="#93c5fd"/>
+        <circle cx="110" cy="94" r="74" fill="url(#fantGrad)" opacity="0.16"/>
+        <circle cx="110" cy="94" r="58" fill="none" stroke="url(#fantGrad)" stroke-width="2"/>
+        <circle cx="110" cy="94" r="44" fill="none" stroke="#fde68a" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <polygon points="110,44 122,78 158,78 128,99 140,134 110,113 80,134 92,99 62,78 98,78" fill="url(#fantGrad)" opacity="0.92"/>
+        <circle cx="110" cy="94" r="10" fill="#ffffff"/>
+        <circle cx="44" cy="40" r="3.5" fill="#fde047"/>
+        <circle cx="180" cy="48" r="3" fill="#c084fc"/>
+        <circle cx="174" cy="142" r="4" fill="#86efac"/>
+        <circle cx="42" cy="134" r="3" fill="#93c5fd"/>
       </svg>
     `;
   }
@@ -229,12 +227,10 @@ function getBannerArtSvg(artType) {
   }
   return `
     <svg viewBox="0 0 220 190" width="210" height="180" aria-hidden="true">
-      <rect x="34" y="114" width="26" height="44" rx="4" fill="#c084fc" opacity="0.5"/>
-      <rect x="74" y="92" width="26" height="66" rx="4" fill="#c084fc" opacity="0.72"/>
-      <rect x="114" y="68" width="26" height="90" rx="4" fill="#e879f9" opacity="0.88"/>
-      <rect x="154" y="42" width="26" height="116" rx="4" fill="#fde047"/>
-      <path d="M46 102 L86 80 L126 56 L166 28" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
-      <circle cx="166" cy="28" r="6" fill="#fde047"/>
+      <circle cx="110" cy="95" r="70" fill="#e879f9" opacity="0.14"/>
+      <path d="M52 126 C80 112 100 118 110 132 C120 118 140 112 168 126 L168 62 C140 50 120 56 110 70 C100 56 80 50 52 62 Z" fill="#f5d0fe" stroke="#ffffff" stroke-width="2"/>
+      <line x1="110" y1="70" x2="110" y2="132" stroke="#86198f" stroke-width="2"/>
+      <polygon points="110,24 114,35 126,35 116,42 120,53 110,46 100,53 104,42 94,35 106,35" fill="#fde047"/>
     </svg>
   `;
 }
@@ -1398,17 +1394,23 @@ function bindStaticEvents() {
     btn.addEventListener('click', () => {
       const action = btn.dataset.quick;
       switch (action) {
+        case 'fantasy':
+          applyCatalogFilter('판타지 소설', true);
+          break;
+        case 'kbest':
+          applyCatalogFilter('한국 베스트셀러', true);
+          break;
+        case 'teen':
+          applyCatalogFilter('청소년 필독서', true);
+          break;
+        case 'coding':
+          applyCatalogFilter('코딩 · 개발', true);
+          break;
         case 'events':
           openAllEventsModal();
           break;
         case 'coupon':
           claimMissionCoupon();
-          break;
-        case 'discount':
-          state.sortBy = 'priceAsc';
-          el.sortSelect.value = 'priceAsc';
-          applyCatalogFilter('all', true);
-          showToast('가격이 낮은 도서부터 정렬했습니다.');
           break;
         case 'best':
           applyCatalogFilter('best', true);
@@ -1416,17 +1418,8 @@ function bindStaticEvents() {
         case 'new':
           applyCatalogFilter('new', true);
           break;
-        case 'ebook':
-          applyCatalogFilter('eBook', true);
-          break;
         case 'today':
           document.getElementById('todayPickSection').scrollIntoView({ behavior: 'smooth' });
-          break;
-        case 'it':
-          applyCatalogFilter('IT·컴퓨터', true);
-          break;
-        case 'economy':
-          applyCatalogFilter('경제·경영', true);
           break;
         case 'wishlist':
           openWishlistModal();
