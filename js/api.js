@@ -3,39 +3,63 @@
  * 모든 도서, 배너, 리뷰 데이터를 fetch()로 비동기 로드합니다.
  */
 
+const CACHE_VERSION = '20261222';
+
 const ENDPOINTS = {
-  books: './data/books.json',
-  banners: './data/banners.json',
-  reviews: './data/reviews.json',
+  books: ['./data/books.json', './public/data/books.json'],
+  banners: ['./data/banners.json', './public/data/banners.json'],
+  reviews: ['./data/reviews.json', './public/data/reviews.json'],
 };
 
+let resolvedAssetPrefix = './';
+
 /**
- * 공통 JSON Fetch 래퍼 함수
- * @param {string} url 요청 경로
+ * 캐시 우회 + 경로 폴백(루트 / public) 지원 JSON Fetch 함수
+ * @param {string[]} candidates 시도할 요청 경로 목록
  * @returns {Promise<any>} 파싱된 JSON 데이터
  */
-export async function fetchJson(url) {
-  const response = await fetch(url, {
-    headers: { Accept: 'application/json' },
-  });
+export async function fetchJsonWithFallback(candidates) {
+  let lastError = null;
 
-  if (!response.ok) {
-    throw new Error(`데이터 요청 실패 (${response.status}): ${url}`);
+  for (const rawUrl of candidates) {
+    const url = `${rawUrl}?v=${CACHE_VERSION}`;
+    try {
+      const response = await fetch(url, {
+        cache: 'no-cache',
+        headers: { Accept: 'application/json' },
+      });
+
+      if (response.ok) {
+        if (rawUrl.startsWith('./public/')) {
+          resolvedAssetPrefix = './public/';
+        }
+        return await response.json();
+      }
+      lastError = new Error(`데이터 요청 실패 (${response.status}): ${rawUrl}`);
+    } catch (err) {
+      lastError = err;
+    }
   }
 
-  return response.json();
+  throw lastError || new Error('데이터를 불러올 수 없습니다.');
 }
 
-export function fetchBooks() {
-  return fetchJson(ENDPOINTS.books);
+export async function fetchBooks() {
+  const books = await fetchJsonWithFallback(ENDPOINTS.books);
+  return books.map((book) => ({
+    ...book,
+    cover: book.cover.startsWith('./assets/')
+      ? `${resolvedAssetPrefix}${book.cover.slice(2)}?v=${CACHE_VERSION}`
+      : book.cover,
+  }));
 }
 
 export function fetchBanners() {
-  return fetchJson(ENDPOINTS.banners);
+  return fetchJsonWithFallback(ENDPOINTS.banners);
 }
 
 export function fetchReviewsMap() {
-  return fetchJson(ENDPOINTS.reviews);
+  return fetchJsonWithFallback(ENDPOINTS.reviews);
 }
 
 /**

@@ -21,7 +21,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/style.css?v=20261222" />
   </head>
   <body>
     <!-- 상단 브랜드 유틸리티 바 -->
@@ -197,9 +197,10 @@
             <article class="spotlight-card" id="heroSpotlightCard" tabindex="0" role="button" aria-label="그림으로 배우는 파이썬 입문 상세보기">
               <div class="spotlight-media">
                 <img
-                  src="./assets/covers/book-06.svg"
+                  src="./assets/covers/book-06.svg?v=20261222"
                   alt="그림으로 배우는 파이썬 입문 표지"
                   referrerpolicy="no-referrer"
+                  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./public/assets/covers/book-06.svg?v=20261222';}"
                 />
               </div>
               <div class="spotlight-body">
@@ -461,6 +462,6 @@
     <!-- 토스트 알림 -->
     <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
 
-    <script type="module" src="./js/app.js"></script>
+    <script type="module" src="./js/app.js?v=20261222"></script>
   </body>
 </html>
